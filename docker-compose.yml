@@ -1,0 +1,47 @@
+version: '3.8'
+services:
+
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: nginx-proxy
+  #   volumes:
+  #     - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+  #     #- ./frontend/dist:/usr/share/nginx/html
+  #   ports:
+  #     - "80:80"
+  #   depends_on:
+  #     - web
+  #     - app
+
+  app:
+    image: jobtracker-be:latest 
+    container_name: spring-app
+    env_file:
+      - .env
+    expose:
+      - "8080"
+    depends_on:
+      - db
+
+  web:
+    image: jobtracker-fe:latest 
+    container_name: react-app
+    env_file:
+      - .env
+    ports:
+      - "80:80"
+    depends_on:
+      - app
+
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+
+volumes:
+  pgdata:
