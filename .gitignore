@@ -35,3 +35,5 @@ build/
 
 ### defined by user ###
 .env
+
+docker-compose.yml
